@@ -23,3 +23,6 @@
  .builder .selected{max-height:none;overflow:visible}
  .builder .output{max-height:120px;overflow:auto}
 }
+
+/* v6 category ordering */
+.cat-order{display:grid;gap:6px;max-height:55dvh;overflow-y:auto;overscroll-behavior:contain}.cat-order-row{display:flex;align-items:center;gap:6px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 8px}.cat-order-row span{flex:1;min-width:0;overflow-wrap:anywhere}.cat-order-row button{flex:none;min-width:40px;padding:7px 10px}#catModal .dialog-head h2{font-size:18px;margin:0} @media(max-width:650px){aside .cat{padding:7px 10px;font-size:13px}aside .cat-list{gap:4px}aside{padding:6px 8px}} @media(min-width:1001px){main{grid-template-columns:215px minmax(0,1fr) 330px}}
