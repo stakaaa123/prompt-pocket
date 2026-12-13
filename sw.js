@@ -1,6 +1,6 @@
-const CACHE='prompt-pocket-v8-20261211';
+const CACHE='prompt-pocket-integrated-v1.4:'+self.registration.scope;
 const ROOT=new URL('./',self.location.href).href;
-const ASSETS=['./','./index.html','./app.css','./app.js','./manifest.json','./icon-192.png','./icon-512.png'];
-self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS))));
-self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('prompt-pocket-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
-self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||!e.request.url.startsWith(ROOT))return;if(e.request.mode==='navigate'){e.respondWith(caches.open(CACHE).then(c=>c.match('./index.html')).then(r=>r||fetch(e.request)));return;}if(ASSETS.some(a=>new URL(a,ROOT).href===e.request.url))e.respondWith(caches.open(CACHE).then(c=>c.match(e.request)).then(r=>r||fetch(e.request)));});
+const ASSETS=['./','./index.html','./app.css','./app.js','./integrated.js','./manifest.json','./icon-192.png','./icon-512.png','./generation/','./generation/index.html','./generation/app.js','./generation/generation.js','./generation/manifest.json'];
+self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting())));
+self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('prompt-pocket-integrated-v1.')&&k.endsWith(self.registration.scope)&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
+self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||!e.request.url.startsWith(ROOT))return;if(e.request.mode==='navigate'){const u=new URL(e.request.url);if(u.pathname===new URL('generation',ROOT).pathname){e.respondWith(Promise.resolve(Response.redirect(new URL('generation/index.html'+u.search,ROOT).href,302)));return;}e.respondWith(caches.open(CACHE).then(c=>c.match(e.request,{ignoreSearch:true}).then(r=>r||c.match(e.request.url.includes('/generation/')?'./generation/index.html':'./index.html'))).then(r=>r||fetch(e.request)));return;}if(ASSETS.some(a=>new URL(a,ROOT).href===e.request.url))e.respondWith(caches.open(CACHE).then(c=>c.match(e.request)).then(r=>r||fetch(e.request)));});
